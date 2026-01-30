@@ -20,9 +20,9 @@ jobs:
       postgres:
         image: postgres:13
         env:
-          POSTGRES_USER: planner
-          POSTGRES_PASSWORD: planner
-          POSTGRES_DB: planner
+          POSTGRES_USER: db_user
+          POSTGRES_PASSWORD: db_password
+          POSTGRES_DB: db_name
         ports:
           - 5432:5432
         options: >-
@@ -57,7 +57,7 @@ jobs:
 
       - name: Waiting for PSQL to be ready
         run: | 
-          until pg_isready -h localhost -p 5432 -U planner; do
+          until pg_isready -h localhost -p 5432 -U db_user; do
             echo "Waiting for database...."
             sleep 1
           done
@@ -94,3 +94,4 @@ jobs:
       - name: Run tests
         run: |
           python manage.py test
+
